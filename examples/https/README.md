@@ -20,6 +20,20 @@ shows key aspects of tracing such as
 npm install
 ```
 
+Generate a local self-signed certificate for this example. The key stays on your
+machine and must not be used in production:
+
+```sh
+# from this directory; requires OpenSSL
+openssl req -x509 -newkey rsa:2048 -nodes -days 30 \
+  -keyout localhost-key.pem -out localhost-cert.pem \
+  -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost'
+```
+
+The client trusts this certificate only for its example request and still
+verifies the server hostname. Do not reuse the checked-in sample key for a real
+service.
+
 Setup [Zipkin Tracing](https://zipkin.io/pages/quickstart.html)
 or
 Setup [Jaeger Tracing](https://www.jaegertracing.io/docs/latest/getting-started/#all-in-one)

@@ -4,12 +4,13 @@ const api = require('@opentelemetry/api');
 const tracer = require('./tracer')('example-https-server');
 const fs = require('fs');
 const https = require('https');
+const path = require('path');
 
 /** Starts a HTTPs server that receives requests on sample server port. */
 function startServer(port) {
   const options = {
-    key: fs.readFileSync('./server-key.pem'),
-    cert: fs.readFileSync('./server-cert.pem'),
+    key: fs.readFileSync(path.join(__dirname, 'localhost-key.pem')),
+    cert: fs.readFileSync(path.join(__dirname, 'localhost-cert.pem')),
   };
   // Creates a server
   const server = https.createServer(options, handleRequest);

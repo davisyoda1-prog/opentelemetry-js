@@ -2,7 +2,9 @@
 
 const api = require('@opentelemetry/api');
 const tracer = require('./tracer')('example-https-client');
+const fs = require('fs');
 const https = require('https');
+const path = require('path');
 
 /** A function which makes requests and handles response. */
 function makeRequest() {
@@ -15,6 +17,7 @@ function makeRequest() {
       host: 'localhost',
       port: 8443,
       path: '/helloworld',
+      ca: fs.readFileSync(path.join(__dirname, 'localhost-cert.pem')),
     }, (response) => {
       const body = [];
       response.on('data', (chunk) => body.push(chunk));
