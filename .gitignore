@@ -95,3 +95,7 @@ package.json.lerna_backup
 
 # release notes for release creation
 .tmp/
+
+# Locally generated HTTPS example credentials
+/examples/https/localhost-key.pem
+/examples/https/localhost-cert.pem
